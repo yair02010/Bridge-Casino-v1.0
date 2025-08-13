@@ -1,0 +1,41 @@
+  version: '3.8'
+
+  services:
+    server:
+      build: ./apps/server
+      container_name: bridge_server
+      ports:
+        - '5000:5000'
+      env_file:
+        - ./config/env/.env.dev
+      depends_on:
+        - mongo
+        - postgres
+      volumes:
+        - ./apps/server:/app
+
+    mongo:
+      image: mongo
+      container_name: mongo_bridge
+      ports:
+        - '27017:27017'
+      volumes:
+        - mongo-data:/data/db
+      restart: always
+
+    postgres:
+      image: postgres
+      container_name: postgres_bridge
+      ports:
+        - '5432:5432'
+      environment:
+        POSTGRES_USER: admin
+        POSTGRES_PASSWORD: secret
+        POSTGRES_DB: bridge
+      volumes:
+        - postgres-data:/var/lib/postgresql/data
+      restart: always
+
+  volumes:
+    mongo-data:
+    postgres-data:

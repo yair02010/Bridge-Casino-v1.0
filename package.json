@@ -1,0 +1,16 @@
+  {
+    "name": "bridge-casino",
+    "version": "1.0.0",
+    "private": true,
+    "type": "commonjs",
+    "description": "",
+    "scripts": {
+      "test:auth": "cd services/auth && npm test",
+      "test:game": "cd services/game && npm test",
+      "test:security": "cd services/security && npm test",
+      "test:all": "npm run test:auth && npm run test:game && npm run test:security"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+  }
